@@ -1,0 +1,34 @@
+create or replace FUNCTION FM_GET_NEXT_ID
+(
+    P_TABLE_NAME IN VARCHAR2,
+    P_ID_COLUMN  IN VARCHAR2,
+    P_PREFIX     IN VARCHAR2,
+    P_ENTITY     IN VARCHAR2
+)
+RETURN VARCHAR2
+IS
+    L_SQL       VARCHAR2(4000);
+    L_NEXT_NO   NUMBER;
+BEGIN
+
+    L_SQL :=
+       'SELECT NVL(MAX(TO_NUMBER(SUBSTR('||P_ID_COLUMN||',
+              LENGTH('''||P_PREFIX||''')+1))),10000) + 1
+          FROM '||P_TABLE_NAME||'
+         WHERE ENTITY = :1';
+
+    EXECUTE IMMEDIATE L_SQL
+       INTO L_NEXT_NO
+       USING P_ENTITY;
+
+    RETURN P_PREFIX || L_NEXT_NO;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE_APPLICATION_ERROR
+        (
+            -20001,
+            'Error generating ID : '||SQLERRM
+        );
+END FM_GET_NEXT_ID;
+/

@@ -1,0 +1,10 @@
+Starter package generated from the files supplied in this conversation.
+Included actual files:
+- 01_Tables/Table_script.sql
+- 07_Setup_Data/FinoraSetup.sql
+Created deployment support files:
+- install_costpro.sql
+- 09_Validation/verify_installation.sql
+- README.md
+
+Copy the remaining actual SQL/XML/APEX files into the documented folders before installation.
