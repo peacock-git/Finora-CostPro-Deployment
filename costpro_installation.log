@@ -1,0 +1,69 @@
+SQL> 
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT Finora CostPro installation started
+Finora CostPro installation started
+SQL> PROMPT ================================================================
+================================================================
+SQL> 
+SQL> PROMPT [01/08] Creating tables, triggers and constraints
+[01/08] Creating tables, triggers and constraints
+SQL> @01_Tables/Table_script.sql
+SQL>   CREATE TABLE "FM_COST_CALC_ERROR_LOG" 
+  2     (	"ERROR_LOG_ID" VARCHAR2(10) NOT NULL ENABLE, 
+  3  	"ENTITY" VARCHAR2(10) NOT NULL ENABLE, 
+  4  	"DOC_NO" VARCHAR2(30), 
+  5  	"SEQ_NO" NUMBER, 
+  6  	"PRODUCT_ID" VARCHAR2(10), 
+  7  	"PRODUCT_CODE" VARCHAR2(30), 
+  8  	"PRODUCT_NAME" VARCHAR2(200), 
+  9  	"SOURCE_PRODUCT_ID" VARCHAR2(30), 
+ 10  	"SOURCE_PRODUCT_CODE" VARCHAR2(30), 
+ 11  	"SOURCE_PRODUCT_NAME" VARCHAR2(200), 
+ 12  	"YEAR_PERIOD" VARCHAR2(6), 
+ 13  	"ERROR_CODE" NUMBER, 
+ 14  	"ERROR_TYPE" VARCHAR2(50), 
+ 15  	"ERROR_MESSAGE" VARCHAR2(4000), 
+ 16  	"ELEMENT_ID" VARCHAR2(10), 
+ 17  	"ELEMENT_CODE" VARCHAR2(30), 
+ 18  	"ELEMENT_NAME" VARCHAR2(100), 
+ 19  	"FORMULA_TEXT" VARCHAR2(32767), 
+ 20  	"ERROR_STACK" VARCHAR2(4000), 
+ 21  	"ERROR_BACKTRACE" VARCHAR2(4000), 
+ 22  	"CREATED_BY" VARCHAR2(100), 
+ 23  	"CREATED_DATE" DATE DEFAULT SYSDATE, 
+ 24  	 CONSTRAINT "FM_COST_CALC_ERROR_LOG_PK" PRIMARY KEY ("ENTITY", "ERROR_LOG_ID")
+ 25    USING INDEX  ENABLE
+ 26     ) ;
+
+Error starting at line : 19 File @ /Users/kalaiyarasan/Documents/GitHub/Finora-CostPro-Deployment/01_Tables/Table_script.sql
+In command -
+  CREATE TABLE "FM_COST_CALC_ERROR_LOG" 
+   (	"ERROR_LOG_ID" VARCHAR2(10) NOT NULL ENABLE, 
+	"ENTITY" VARCHAR2(10) NOT NULL ENABLE, 
+	"DOC_NO" VARCHAR2(30), 
+	"SEQ_NO" NUMBER, 
+	"PRODUCT_ID" VARCHAR2(10), 
+	"PRODUCT_CODE" VARCHAR2(30), 
+	"PRODUCT_NAME" VARCHAR2(200), 
+	"SOURCE_PRODUCT_ID" VARCHAR2(30), 
+	"SOURCE_PRODUCT_CODE" VARCHAR2(30), 
+	"SOURCE_PRODUCT_NAME" VARCHAR2(200), 
+	"YEAR_PERIOD" VARCHAR2(6), 
+	"ERROR_CODE" NUMBER, 
+	"ERROR_TYPE" VARCHAR2(50), 
+	"ERROR_MESSAGE" VARCHAR2(4000), 
+	"ELEMENT_ID" VARCHAR2(10), 
+	"ELEMENT_CODE" VARCHAR2(30), 
+	"ELEMENT_NAME" VARCHAR2(100), 
+	"FORMULA_TEXT" VARCHAR2(32767), 
+	"ERROR_STACK" VARCHAR2(4000), 
+	"ERROR_BACKTRACE" VARCHAR2(4000), 
+	"CREATED_BY" VARCHAR2(100), 
+	"CREATED_DATE" DATE DEFAULT SYSDATE, 
+	 CONSTRAINT "FM_COST_CALC_ERROR_LOG_PK" PRIMARY KEY ("ENTITY", "ERROR_LOG_ID")
+  USING INDEX  ENABLE
+   )
+Error report -
+ORA-00910: specified length too long for its datatype
+Help: https://docs.oracle.com/error-help/db/ora-00910/
