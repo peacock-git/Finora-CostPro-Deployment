@@ -1,6 +1,6 @@
 # Finora CostPro – Hitech Deployment Package
 
-## Goal
+## Goal 01
 
 This repository folder is the source-controlled deployment package for installing Finora CostPro into a client Oracle schema and importing the APEX application.
 
