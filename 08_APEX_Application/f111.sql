@@ -33,16 +33,16 @@ prompt APPLICATION 111 - Cost Sheet
 -- Application Export:
 --   Application:     111
 --   Name:            Cost Sheet
---   Date and Time:   07:10 Tuesday December 22, 2026
+--   Date and Time:   07:41 Wednesday December 23, 2026
 --   Exported By:     PEACOCK_DEV
 --   Flashback:       0
 --   Export Type:     Application Export
 --     Pages:                     86
 --       Items:                  599
 --       Validations:            125
---       Processes:              175
+--       Processes:              176
 --       Regions:                291
---       Buttons:                260
+--       Buttons:                261
 --       Dynamic Actions:        132
 --     Shared Components:
 --       Logic:
@@ -159,12 +159,12 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_string_01=>'APP_NAME'
 ,p_substitution_value_01=>'Finora CostPro'
 ,p_created_on=>wwv_flow_imp.dz('20260717115316Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261222065133Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261223072351Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_last_updated_by=>'PEACOCK_DEV'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
 ,p_files_version=>2461396110223
-,p_version_scn=>'51493575401696'
+,p_version_scn=>'51502030710961'
 ,p_print_server_type=>'NATIVE'
 ,p_file_storage=>'DB'
 ,p_is_pwa=>'Y'
@@ -66774,7 +66774,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'18'
 ,p_created_on=>wwv_flow_imp.dz('20260719104944Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261220134542Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261223064858Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_last_updated_by=>'PEACOCK_DEV'
 );
@@ -67538,9 +67538,9 @@ wwv_flow_imp_page.create_page_plug(
 ,p_prn_page_header=>'Products - Report'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20260719104944Z')
-,p_updated_on=>wwv_flow_imp.dz('20261213161417Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223064858Z')
 ,p_created_by=>'PEACOCK_DEV'
-,p_updated_by=>'ADMIN'
+,p_updated_by=>'PEACOCK_DEV'
 );
 wwv_flow_imp_page.create_worksheet(
  p_id=>wwv_flow_imp.id(15961815907426024)
@@ -67560,9 +67560,9 @@ wwv_flow_imp_page.create_worksheet(
 ,p_detail_link_auth_scheme=>wwv_flow_imp.id(46243443783620929)
 ,p_internal_uid=>15961815907426024
 ,p_created_on=>wwv_flow_imp.dz('20260719104944Z')
-,p_updated_on=>wwv_flow_imp.dz('20261213161417Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223064858Z')
 ,p_created_by=>'PEACOCK_DEV'
-,p_updated_by=>'ADMIN'
+,p_updated_by=>'PEACOCK_DEV'
 );
 wwv_flow_imp_page.create_worksheet_col_group(
  p_id=>wwv_flow_imp.id(54275593961174020)
@@ -68143,12 +68143,12 @@ wwv_flow_imp_page.create_worksheet_column(
 ,p_db_column_name=>'PRODUCT_TYPE_DESC'
 ,p_display_order=>303
 ,p_column_identifier=>'AF'
-,p_column_label=>'Product Type'
+,p_column_label=>'Solid Type'
 ,p_column_type=>'STRING'
 ,p_use_as_row_header=>'N'
 ,p_available_clientside=>'N'
 ,p_created_on=>wwv_flow_imp.dz('20261005111345Z')
-,p_updated_on=>wwv_flow_imp.dz('20261204092519Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223064858Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -68863,7 +68863,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20260719104943Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261220134530Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261223064927Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_last_updated_by=>'PEACOCK_DEV'
 );
@@ -69435,7 +69435,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_item_plug_id=>wwv_flow_imp.id(15946130925425983)
 ,p_item_source_plug_id=>wwv_flow_imp.id(15946130925425983)
 ,p_item_default=>'FULL_SOLID'
-,p_prompt=>'Product Type'
+,p_prompt=>'Solid Type'
 ,p_source=>'PRODUCT_TYPE'
 ,p_display_as=>'NATIVE_RADIOGROUP'
 ,p_lov=>'STATIC2:Full Solid;FULL_SOLID,Semi Solid;SEMI_SOLID,Liquid;LIQUID'
@@ -69447,7 +69447,7 @@ wwv_flow_imp_page.create_page_item(
   'number_of_columns', '3',
   'page_action_on_selection', 'NONE')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20261005111626Z')
-,p_updated_on=>wwv_flow_imp.dz('20261212142729Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223064927Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -73265,7 +73265,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'27'
 ,p_created_on=>wwv_flow_imp.dz('20260721110954Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261220134702Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261223065409Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_last_updated_by=>'PEACOCK_DEV'
 );
@@ -73435,7 +73435,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_prn_border_color=>'#666666'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20260721120753Z')
-,p_updated_on=>wwv_flow_imp.dz('20261220134702Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065409Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -73455,7 +73455,7 @@ wwv_flow_imp_page.create_worksheet(
 ,p_detail_link_auth_scheme=>wwv_flow_imp.id(46243443783620929)
 ,p_internal_uid=>16287855479649616
 ,p_created_on=>wwv_flow_imp.dz('20260721120753Z')
-,p_updated_on=>wwv_flow_imp.dz('20261220134702Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065409Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -73464,7 +73464,7 @@ wwv_flow_imp_page.create_worksheet_column(
 ,p_db_column_name=>'AUDIT_INFO'
 ,p_display_order=>210
 ,p_column_identifier=>'T'
-,p_column_label=>'Audit Info'
+,p_column_label=>'Price History'
 ,p_column_link=>'f?p=&APP_ID.:55:&SESSION.::&DEBUG.::P55_PRICE_DTL_ID,P55_PRICE_HDR_ID,P55_REVISION_NO,P55_SEQ_NO:#PRICE_DTL_ID#,#PRICE_HDR_ID#,#REVISION_NO#,#SEQ_NO#'
 ,p_column_linktext=>'<span aria-hidden="true" class="fa fa-clock-o"></span>'
 ,p_column_type=>'STRING'
@@ -73472,7 +73472,7 @@ wwv_flow_imp_page.create_worksheet_column(
 ,p_use_as_row_header=>'N'
 ,p_available_clientside=>'N'
 ,p_created_on=>wwv_flow_imp.dz('20261121092212Z')
-,p_updated_on=>wwv_flow_imp.dz('20261214062537Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065409Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -74666,7 +74666,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_name=>'P52_UNIT_PRICE'
 ,p_item_sequence=>20
 ,p_item_plug_id=>wwv_flow_imp.id(31077061591897177)
-,p_prompt=>'Unit Price (&GLOBAL_CURRENCY.)'
+,p_prompt=>'Actual Unit Price (&GLOBAL_CURRENCY.)'
 ,p_format_mask=>'&GLOBAL_PRICE_FORMAT.'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
@@ -74679,7 +74679,7 @@ wwv_flow_imp_page.create_page_item(
   'number_alignment', 'right',
   'virtual_keyboard', 'decimal')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20260721132233Z')
-,p_updated_on=>wwv_flow_imp.dz('20261206062634Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065203Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -74728,15 +74728,15 @@ wwv_flow_imp_page.create_page_validation(
 ,p_validation_sequence=>20
 ,p_validation=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'IF :P52_UNIT_PRICE IS NULL THEN',
-'    RETURN ''Unit Price should not be null.'';',
+'    RETURN ''Actual Unit Price should not be null.'';',
 'END IF;',
 '',
 'IF APEX_SESSION_STATE.GET_NUMBER(''P52_UNIT_PRICE'') < 0 THEN',
-'    RETURN ''Unit Price should not be negative.'';',
+'    RETURN ''Actual Unit Price should not be negative.'';',
 'END IF;',
 '',
 'IF APEX_SESSION_STATE.GET_NUMBER(''P52_UNIT_PRICE'') = 0 THEN',
-'    RETURN ''Unit Price should be greater than Zero.'';',
+'    RETURN ''Actual Unit Price should be greater than Zero.'';',
 'END IF;'))
 ,p_validation2=>'PLSQL'
 ,p_validation_type=>'FUNC_BODY_RETURNING_ERR_TEXT'
@@ -74744,7 +74744,7 @@ wwv_flow_imp_page.create_page_validation(
 ,p_associated_item=>wwv_flow_imp.id(31077872069897190)
 ,p_error_display_location=>'INLINE_WITH_FIELD'
 ,p_created_on=>wwv_flow_imp.dz('20260721133141Z')
-,p_updated_on=>wwv_flow_imp.dz('20261125070802Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065203Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -75100,7 +75100,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20260721122628Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261214063043Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261223065233Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_last_updated_by=>'PEACOCK_DEV'
 );
@@ -75524,7 +75524,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_item_sequence=>120
 ,p_item_plug_id=>wwv_flow_imp.id(16329035622286471)
 ,p_item_source_plug_id=>wwv_flow_imp.id(16329035622286471)
-,p_prompt=>'Unit Price (&GLOBAL_CURRENCY.)'
+,p_prompt=>'Actual Unit Price (&GLOBAL_CURRENCY.)'
 ,p_format_mask=>'&GLOBAL_PRICE_FORMAT.'
 ,p_source=>'UNIT_PRICE'
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
@@ -75537,7 +75537,7 @@ wwv_flow_imp_page.create_page_item(
   'number_alignment', 'right',
   'virtual_keyboard', 'decimal')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20260721122628Z')
-,p_updated_on=>wwv_flow_imp.dz('20261206062649Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065233Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -75627,22 +75627,22 @@ wwv_flow_imp_page.create_page_validation(
 ,p_validation_sequence=>20
 ,p_validation=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'IF :P53_UNIT_PRICE IS NULL THEN',
-'    RETURN ''Unit Price should not be null.'';',
+'    RETURN ''Actual Unit Price should not be null.'';',
 'END IF;',
 '',
 'IF APEX_SESSION_STATE.GET_NUMBER(''P53_UNIT_PRICE'') < 0 THEN',
-'    RETURN ''Unit Price should not be negative.'';',
+'    RETURN ''Actual Unit Price should not be negative.'';',
 'END IF;',
 '',
 'IF APEX_SESSION_STATE.GET_NUMBER(''P53_UNIT_PRICE'') = 0 THEN',
-'    RETURN ''Unit Price should be greater than Zero.'';',
+'    RETURN ''Actual Unit Price should be greater than Zero.'';',
 'END IF;'))
 ,p_validation2=>'PLSQL'
 ,p_validation_type=>'FUNC_BODY_RETURNING_ERR_TEXT'
 ,p_associated_item=>wwv_flow_imp.id(16331876514286479)
 ,p_error_display_location=>'INLINE_WITH_FIELD'
 ,p_created_on=>wwv_flow_imp.dz('20260721132647Z')
-,p_updated_on=>wwv_flow_imp.dz('20261125070858Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065233Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -77327,7 +77327,7 @@ wwv_flow_imp_page.create_page(
 ,p_name=>'Audit Info'
 ,p_alias=>'AUDIT-INFO'
 ,p_page_mode=>'MODAL'
-,p_step_title=>'Audit Information'
+,p_step_title=>'Price History'
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>2101883943284197310
 ,p_page_template_options=>'#DEFAULT#:ui-dialog--stretch'
@@ -77335,7 +77335,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'03'
 ,p_created_on=>wwv_flow_imp.dz('20261121092712Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261220134759Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261223065434Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_last_updated_by=>'PEACOCK_DEV'
 );
@@ -80755,7 +80755,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'23'
 ,p_created_on=>wwv_flow_imp.dz('20260722100614Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261220135524Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261223065005Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_last_updated_by=>'PEACOCK_DEV'
 );
@@ -82592,7 +82592,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_prn_page_header=>'Product Formula Details'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20260722100614Z')
-,p_updated_on=>wwv_flow_imp.dz('20261214091705Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065005Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -82621,7 +82621,7 @@ wwv_flow_imp_page.create_worksheet(
 '   AND hd.formula_status = ''NEW'' --APPROVED, CANCELLED'))
 ,p_internal_uid=>16779243582085060
 ,p_created_on=>wwv_flow_imp.dz('20260722100614Z')
-,p_updated_on=>wwv_flow_imp.dz('20261214091705Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065005Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -82849,12 +82849,12 @@ wwv_flow_imp_page.create_worksheet_column(
 ,p_db_column_name=>'PRODUCT_TYPE_DESC'
 ,p_display_order=>200
 ,p_column_identifier=>'S'
-,p_column_label=>'Product Type'
+,p_column_label=>'Solid Type'
 ,p_column_type=>'STRING'
 ,p_use_as_row_header=>'N'
 ,p_available_clientside=>'N'
 ,p_created_on=>wwv_flow_imp.dz('20261125025407Z')
-,p_updated_on=>wwv_flow_imp.dz('20261212135502Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065005Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -96781,7 +96781,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'27'
 ,p_created_on=>wwv_flow_imp.dz('20260907144000Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261219105254Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261223072351Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_last_updated_by=>'PEACOCK_DEV'
 );
@@ -99741,7 +99741,7 @@ wwv_flow_imp_page.create_page_plug(
 '                        <thead>',
 '                            <tr class="cost-parent-row">',
 '                                <th class="cost-rm-header" rowspan="2">Raw Material</th>',
-'                                <th class="cost-type-header" rowspan="2">Type</th>]'');',
+'                                <th class="cost-type-header" rowspan="2">Solid Type</th>]'');',
 '',
 '    FOR p IN (SELECT ccd.seq_no,',
 '                     ccd.parent_product_id,',
@@ -100113,7 +100113,7 @@ wwv_flow_imp_page.create_page_plug(
 ' WHERE cce.entity = :GLOBAL_ENTITY',
 '   AND cce.doc_no = :P92_DOC_NO'))
 ,p_created_on=>wwv_flow_imp.dz('20260909104039Z')
-,p_updated_on=>wwv_flow_imp.dz('20261219021237Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065715Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -100173,6 +100173,35 @@ wwv_flow_imp_page.create_page_button(
 ,p_icon_css_classes=>'fa-long-arrow-left'
 ,p_created_on=>wwv_flow_imp.dz('20261215134338Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261215134435Z')
+,p_created_by=>'PEACOCK_DEV'
+,p_updated_by=>'PEACOCK_DEV'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(67996922062876543)
+,p_button_sequence=>70
+,p_button_plug_id=>wwv_flow_imp.id(21323168631807906)
+,p_button_name=>'BTN_DELETE'
+,p_static_id=>'btn-cancel'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#:t-Button--danger'
+,p_button_template_id=>2350584059425431644
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Delete'
+,p_button_position=>'CREATE'
+,p_confirm_message=>'Do you want to delete Cost Calculation?'
+,p_confirm_style=>'danger'
+,p_button_condition=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT 1',
+'  FROM fm_cost_calc_hdr hd',
+' WHERE hd.entity = :GLOBAL_ENTITY',
+'   AND hd.doc_no = :P92_DOC_NO',
+'   AND hd.status = ''N'''))
+,p_button_condition_type=>'EXISTS'
+,p_icon_css_classes=>'fa-trash'
+,p_security_scheme=>wwv_flow_imp.id(46243963083624108)
+,p_created_on=>wwv_flow_imp.dz('20261223070501Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223072225Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -100404,6 +100433,18 @@ wwv_flow_imp_page.create_page_branch(
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(67997168100876545)
+,p_branch_action=>'f?p=&APP_ID.:90:&SESSION.::&DEBUG.:92::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(67996922062876543)
+,p_branch_sequence=>30
+,p_created_on=>wwv_flow_imp.dz('20261223072130Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223072130Z')
+,p_created_by=>'PEACOCK_DEV'
+,p_updated_by=>'PEACOCK_DEV'
+);
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(21269943195186211)
 ,p_name=>'P92_DOC_NO'
@@ -100598,6 +100639,87 @@ wwv_flow_imp_page.create_page_da_action(
   'js_code', 'toggleHeaderDetails();')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20261215134435Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261215134435Z')
+,p_created_by=>'PEACOCK_DEV'
+,p_updated_by=>'PEACOCK_DEV'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(67997078522876544)
+,p_process_sequence=>30
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Delete Process'
+,p_static_id=>'delete-process'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    -- 1. COST CALCULATION TRANSACTIONS',
+'',
+'',
+'    DELETE FROM fm_cost_calc_error_log',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND doc_no = :P92_DOC_NO;',
+'',
+'    DELETE FROM fm_cost_calc_prep',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND doc_no = :P92_DOC_NO;',
+'',
+'    DELETE FROM fm_cost_calc_cost_element',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND doc_no = :P92_DOC_NO;',
+'',
+'    DELETE FROM fm_cost_calc_dtls',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND doc_no = :P92_DOC_NO;',
+'',
+'    DELETE FROM fm_cost_calc_sel_prod',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND doc_no = :P92_DOC_NO;',
+'',
+'    DELETE FROM fm_cost_calc_ln',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND doc_no = :P92_DOC_NO;',
+'',
+'    DELETE FROM fm_cost_calc_hdr',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND doc_no = :P92_DOC_NO;',
+'',
+'    -- 1.1 FINAL COST TRANSACTIONS',
+'',
+'    DELETE FROM fm_final_cost_sales',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND run_id IN (SELECT run_id',
+'                        FROM fm_final_cost_run_hdr',
+'                       WHERE entity = :GLOBAL_ENTITY',
+'                         AND cost_calc_doc_no = :P92_DOC_NO);',
+'',
+'    DELETE FROM fm_final_cost_packing',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND run_id IN (SELECT run_id',
+'                        FROM fm_final_cost_run_hdr',
+'                       WHERE entity = :GLOBAL_ENTITY',
+'                         AND cost_calc_doc_no = :P92_DOC_NO);',
+'',
+'    DELETE FROM fm_final_cost_product',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND run_id IN (SELECT run_id',
+'                        FROM fm_final_cost_run_hdr',
+'                       WHERE entity = :GLOBAL_ENTITY',
+'                         AND cost_calc_doc_no = :P92_DOC_NO);',
+'',
+'    DELETE FROM fm_final_cost_run_hdr',
+'     WHERE entity = :GLOBAL_ENTITY',
+'       AND cost_calc_doc_no = :P92_DOC_NO;',
+'',
+'    EXCEPTION WHEN OTHERS THEN',
+'        RAISE_APPLICATION_ERROR(-20005, ''Unexcepted Error occurred while delete cost calculation. ''||SQLCODE||''~''||SQLERRM);',
+'',
+'END;'))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(67996922062876543)
+,p_process_success_message=>'Cost calculation deleted successfully.'
+,p_internal_uid=>67997078522876544
+,p_created_on=>wwv_flow_imp.dz('20261223072106Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223072351Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
@@ -105520,7 +105642,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'25'
 ,p_created_on=>wwv_flow_imp.dz('20260911012221Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261219021148Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261223065805Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_last_updated_by=>'PEACOCK_DEV'
 );
@@ -105920,7 +106042,7 @@ wwv_flow_imp_page.create_page_plug(
 '                        <thead>',
 '                            <tr class="cost-parent-row">',
 '                                <th class="cost-rm-header" rowspan="2">Raw Material</th>',
-'                                <th class="cost-type-header" rowspan="2">Type</th>]'');',
+'                                <th class="cost-type-header" rowspan="2">Solid Type</th>]'');',
 '',
 '    FOR p IN (SELECT ccd.seq_no,',
 '                     ccd.parent_product_id,',
@@ -106287,7 +106409,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
 ,p_ajax_items_to_submit=>'P97_DOC_NO'
 ,p_created_on=>wwv_flow_imp.dz('20260911012247Z')
-,p_updated_on=>wwv_flow_imp.dz('20261219021148Z')
+,p_updated_on=>wwv_flow_imp.dz('20261223065805Z')
 ,p_created_by=>'PEACOCK_DEV'
 ,p_updated_by=>'PEACOCK_DEV'
 );
