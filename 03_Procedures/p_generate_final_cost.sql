@@ -55,7 +55,8 @@ AS
 	       dt.quantity,
            pm.uom_id,
            um.uom_code,
-           um.uom_name
+           um.uom_name,
+           dt.is_standard_packing_flag
 	  FROM fm_formula_packing_dtl dt
       JOIN fm_product_master pm
         ON pm.entity = dt.entity
@@ -97,8 +98,15 @@ AS
     v_margin_price              fm_final_cost_sales.margin_price%TYPE;
     v_margin_available_flag     fm_final_cost_sales.margin_available_flag%TYPE;
     v_freight_rate              fm_final_cost_sales.freight_rate%TYPE;
+    v_final_price_wo_freight    fm_final_cost_sales.final_price_wo_freight%TYPE;
+    v_special_freight_rate      fm_final_cost_sales.special_freight_rate%TYPE;
+    v_special_final_price       fm_final_cost_sales.special_final_price%TYPE;
     v_freight_available_flag    fm_final_cost_sales.freight_available_flag%TYPE;
     v_final_price               fm_final_cost_sales.final_price%TYPE;
+    v_pay_term_id               fm_final_cost_sales.pay_term_id%TYPE;
+    v_pay_term_code             fm_final_cost_sales.pay_term_code%TYPE;
+    v_pay_term_name             fm_final_cost_sales.pay_term_name%TYPE;
+    v_credit_days               fm_final_cost_sales.credit_days%TYPE;
     
 
     ----------------------------------------------------------------------
@@ -310,29 +318,31 @@ BEGIN
                                                           packing_price,
                                                           rmc_ohc_packing_cost,
                                                           packing_available_flag,
+                                                          is_standard_packing_flag,
                                                           active_flag,
                                                           created_by,
                                                           created_date)
-                                                  VALUES (p_entity,                 --entity
-                                                          v_packing_cost_id,        --packing_cost_id
-                                                          v_run_id,                 --run_id
-                                                          v_product_cost_id,        --product_cost_id
-                                                          v_packing_seq_no,         --line_no
-                                                          cr2.packing_product_id,   --packing_product_id
-                                                          cr2.product_code,         --packing_product_code
-                                                          cr2.product_name,         --packing_product_name
-                                                          cr2.packing_capacity,     --actual_capacity
-                                                          cr2.quantity,             --fill_capacity
-                                                          cr2.uom_id,               --capacity_uom_id
-                                                          cr2.uom_code,             --capacity_uom_code
-                                                          cr2.uom_name,             --capacity_uom_name
-                                                          v_packing_product_rate,   --packing_rate
-                                                          v_packing_product_price,  --packing_price
-                                                          v_rmc_ohc_packing_cost,   --rmc_ohc_packing_cost
-                                                          'Y',                      --packing_available_flag
-                                                          'Y',                      --active_flag
-                                                          p_user,                   --created_by
-                                                          CURRENT_DATE);                 --created_date
+                                                  VALUES (p_entity,                         --entity
+                                                          v_packing_cost_id,                --packing_cost_id
+                                                          v_run_id,                         --run_id
+                                                          v_product_cost_id,                --product_cost_id
+                                                          v_packing_seq_no,                 --line_no
+                                                          cr2.packing_product_id,           --packing_product_id
+                                                          cr2.product_code,                 --packing_product_code
+                                                          cr2.product_name,                 --packing_product_name
+                                                          cr2.packing_capacity,             --actual_capacity
+                                                          cr2.quantity,                     --fill_capacity
+                                                          cr2.uom_id,                       --capacity_uom_id
+                                                          cr2.uom_code,                     --capacity_uom_code
+                                                          cr2.uom_name,                     --capacity_uom_name
+                                                          v_packing_product_rate,           --packing_rate
+                                                          v_packing_product_price,          --packing_price
+                                                          v_rmc_ohc_packing_cost,           --rmc_ohc_packing_cost
+                                                          'Y',                              --packing_available_flag
+                                                          cr2.is_standard_packing_flag,     --is_standard_packing_flag
+                                                          'Y',                              --active_flag
+                                                          p_user,                           --created_by
+                                                          CURRENT_DATE);                    --created_date
 
                         v_packing_product_exist := 'Y';
 
@@ -433,34 +443,52 @@ BEGIN
 
                         BEGIN
 
-                            SELECT margin_percentage
-                              INTO v_margin_percentage
-                              FROM fm_sales_margin
-                             WHERE entity = p_entity
-                               AND district_code = area.district_code
-                               AND sales_type_id = sale.sales_type_id
-                               AND active_flag = 'Y';
+                            SELECT sm.margin_percentage,
+                                   sm.pay_term_id,
+                                   pt.pay_term_code,
+                                   pt.pay_term_name,
+                                   pt.credit_days
+                              INTO v_margin_percentage,
+                                   v_pay_term_id,
+                                   v_pay_term_code,
+                                   v_pay_term_name,
+                                   v_credit_days
+                              FROM fm_sales_margin sm
+                              LEFT JOIN fm_pay_term pt
+                                ON pt.entity = sm.entity
+                               AND pt.pay_term_id = sm.pay_term_id
+                             WHERE sm.entity = p_entity
+                               AND sm.district_code = area.district_code
+                               AND sm.sales_type_id = sale.sales_type_id
+                               AND sm.active_flag = 'Y';
 
-                            EXCEPTION WHEN OTHERS THEN v_margin_percentage := 0;
+                            EXCEPTION WHEN OTHERS THEN 
+                                v_margin_percentage := 0;
+                                v_pay_term_id := NULL;
+                                v_pay_term_code := NULL;
+                                v_pay_term_name := NULL;
+                                v_credit_days   := NULL;
 
                         END;
 
                         BEGIN
 
-                            SELECT price
-                              INTO v_freight_rate
+                            SELECT price, special_price
+                              INTO v_freight_rate, v_special_freight_rate
                               FROM fm_freight_charges
                              WHERE entity = p_entity
                                AND district_code = area.district_code
                                AND active_flag = 'Y';
 
-                            EXCEPTION WHEN OTHERS THEN v_freight_rate := 0;
+                            EXCEPTION WHEN OTHERS THEN 
+                                v_freight_rate := 0;
+                                v_special_freight_rate := 0;
 
                         END;
 
                         IF v_margin_percentage > 0 THEN
-                            v_margin_percentage := (v_margin_percentage/100);
-                            v_margin_price := ROUND((NVL(cr3.rmc_ohc_packing_cost, 0) * v_margin_percentage), v_amt_rnd_off);
+                            v_margin_percentage := v_margin_percentage;
+                            v_margin_price := ROUND((NVL(cr3.rmc_ohc_packing_cost, 0) * (v_margin_percentage/100)), v_amt_rnd_off);
                             v_margin_available_flag := 'Y';
                         ELSE
                             v_margin_percentage := 0;
@@ -474,7 +502,11 @@ BEGIN
                             v_freight_available_flag := 'N';
                         END IF;
 
+                        v_final_price_wo_freight := ROUND((cr3.rmc_ohc_packing_cost + v_margin_price), v_amt_rnd_off);
+
                         v_final_price := ROUND((cr3.rmc_ohc_packing_cost + v_margin_price + v_freight_rate), v_amt_rnd_off);
+
+                        v_special_final_price := ROUND((cr3.rmc_ohc_packing_cost + v_margin_price + v_special_freight_rate), v_amt_rnd_off);
 
                         INSERT INTO fm_final_cost_sales(entity,
                                                         sales_cost_id,
@@ -491,12 +523,19 @@ BEGIN
                                                         sales_type_name,
                                                         district_code,
                                                         district_name,
+                                                        pay_term_id,
+                                                        pay_term_code,
+                                                        pay_term_name,
+                                                        credit_days,
                                                         margin_percentage,
                                                         margin_price,
                                                         margin_available_flag,
                                                         freight_rate,
                                                         freight_available_flag,
-                                                        final_price,                                                        
+                                                        final_price_wo_freight,
+                                                        final_price,     
+                                                        special_freight_rate,
+                                                        special_final_price,                                                   
                                                         active_flag,
                                                         created_by,
                                                         created_date)
@@ -515,12 +554,19 @@ BEGIN
                                                         sale.sales_type_name,           --sales_type_name
                                                         area.district_code,             --district_code
                                                         area.district_name,             --district_name
+                                                        v_pay_term_id,                  --pay_term_id
+                                                        v_pay_term_code,                --pay_term_code
+                                                        v_pay_term_name,                --pay_term_name
+                                                        v_credit_days,                  --credit_days
                                                         v_margin_percentage,            --margin_percentage
                                                         v_margin_price,                 --margin_price
                                                         v_margin_available_flag,        --margin_available_flag
                                                         v_freight_rate,                 --freight_rate
                                                         v_freight_available_flag,       --freight_available_flag
+                                                        v_final_price_wo_freight,       --final_price_wo_freight
                                                         v_final_price,                  --final_price
+                                                        v_special_freight_rate,         --special_freight_rate
+                                                        v_special_final_price,          --special_final_price
                                                         'Y',                            --active_flag
                                                         p_user,                         --created_by
                                                         CURRENT_DATE);                       --created_date
